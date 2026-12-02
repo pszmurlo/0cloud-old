@@ -1,0 +1,27 @@
+{
+  "name": "0cloud",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Zero-cloud semantic media vault & visual moodboard",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
+    "idb-keyval": "^6.3.0",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/wicg-file-system-access": "^2023.10.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

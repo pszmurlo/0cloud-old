@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-view="map">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07070b" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="0Cloud: a private, on-device semantic vault for photos, design references, PDFs and voice notes. Nothing is ever uploaded." />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>0Cloud</title>
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="app">
+      <header class="bar">
+        <a class="brand" href="./" aria-label="0Cloud home">
+          <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset=".5" stop-color="#4fe3ff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><ellipse cx="256" cy="256" rx="150" ry="190" fill="none" stroke="url(#bg1)" stroke-width="62"/><circle cx="256" cy="256" r="36" fill="#fff"/></svg>
+          <span>0Cloud</span>
+        </a>
+
+        <div class="search" role="search">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search by meaning, text or #color…" aria-label="Search your vault" />
+          <span class="search-color" id="search-color" hidden><i></i><button aria-label="Clear color">✕</button></span>
+          <button class="search-btn" id="color-btn" popovertarget="color-pop" aria-label="Search by color" title="Search by color">
+            <span class="wheel"></span>
+          </button>
+          <kbd class="search-kbd">⌘K</kbd>
+        </div>
+
+        <nav class="filters" aria-label="Filter by kind">
+          <button class="seg on" data-kind="">All</button>
+          <button class="seg" data-kind="image">Images</button>
+          <button class="seg" data-kind="pdf">PDFs</button>
+          <button class="seg" data-kind="audio">Voice</button>
+        </nav>
+
+        <div class="bar-right">
+          <div class="toggle" role="tablist" aria-label="View">
+            <button role="tab" data-view="map" aria-selected="true" title="Constellation map">
+              <svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.2"/><circle cx="17" cy="6" r="1.6"/><circle cx="12" cy="13" r="2.6"/><circle cx="5" cy="18" r="1.4"/><circle cx="18" cy="17" r="2"/></svg>
+            </button>
+            <button role="tab" data-view="grid" aria-selected="false" title="Masonry grid">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/></svg>
+            </button>
+          </div>
+          <button class="btn primary" id="add-btn"><span class="plus">＋</span><span class="lbl">Add folder</span></button>
+          <button class="icon-btn" id="settings-btn" aria-label="Vault settings" title="Vault settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="stage">
+        <div id="map-host" class="view"></div>
+        <div id="grid-host" class="view"></div>
+        <section class="empty" id="empty" hidden>
+          <div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h1>Your visual memory.<br /><em>It never leaves this device.</em></h1>
+          <p>Drop in a folder of photos, design references, PDFs and voice notes. 0Cloud sees, reads and listens to everything locally, then lays it out by meaning.</p>
+          <div class="empty-actions">
+            <button class="btn primary big" id="empty-add">Open a folder</button>
+            <button class="btn ghost big" id="empty-files">Pick files</button>
+          </div>
+          <ul class="pillars">
+            <li><b>Concept search</b><span>“foggy mountains”, “invoice from May”, “brutalist poster”</span></li>
+            <li><b>Color search</b><span>Find everything that shares a hue, or sample one from your screen</span></li>
+            <li><b>Reads &amp; listens</b><span>OCR for screenshots and scans, transcripts for voice notes</span></li>
+            <li><b>Zero cloud</b><span>Models run on WebGPU in your browser. No uploads, no account</span></li>
+          </ul>
+        </section>
+        <div class="hint" id="map-hint" hidden>Drag to pan · scroll to zoom · drag items to arrange · double-click to fit</div>
+      </main>
+
+      <footer class="status">
+        <span class="pill private"><i></i>On-device · nothing uploaded</span>
+        <span class="pill" id="st-engine">Engine starting…</span>
+        <span class="pill" id="st-count"></span>
+        <div class="progress" id="st-progress" hidden>
+          <div class="progress-text"><b id="pg-title">Indexing</b><span id="pg-detail"></span></div>
+          <div class="progress-bar"><i id="pg-bar"></i></div>
+        </div>
+      </footer>
+    </div>
+
+    <div id="color-pop" popover>
+      <div class="cp-grid" id="cp-grid"></div>
+      <div class="cp-row">
+        <label class="cp-custom">Custom <input type="color" id="cp-input" value="#ff6a3d" /></label>
+        <button class="btn ghost" id="cp-eye" hidden>Sample from screen</button>
+      </div>
+    </div>
+
+    <dialog id="settings">
+      <form method="dialog" class="settings">
+        <header><h2>Vault</h2><button class="icon-btn" value="close" aria-label="Close">✕</button></header>
+        <div class="set-section">
+          <h3>Folders</h3>
+          <ul id="roots" class="roots"></ul>
+        </div>
+        <div class="set-section">
+          <h3>Understanding</h3>
+          <label class="row"><span>Read text in images (OCR)</span>
+            <select id="set-ocr"><option value="smart">Smart: only text-like images</option><option value="always">Always</option><option value="off">Off</option></select>
+          </label>
+          <label class="row"><span>OCR languages</span><input id="set-lang" placeholder="eng+pol" /></label>
+          <label class="row"><span>Transcribe voice notes</span><input type="checkbox" id="set-asr" /></label>
+          <label class="row"><span>Voice note language</span>
+            <select id="set-asr-lang"><option value="english">English</option><option value="polish">Polish</option><option value="german">German</option><option value="french">French</option><option value="spanish">Spanish</option><option value="italian">Italian</option><option value="portuguese">Portuguese</option><option value="dutch">Dutch</option><option value="ukrainian">Ukrainian</option><option value="japanese">Japanese</option></select>
+          </label>
+        </div>
+        <div class="set-section">
+          <h3>Engine</h3>
+          <dl id="engine-info" class="kv"></dl>
+        </div>
+        <footer><button class="btn danger" id="wipe" type="button">Erase vault from this device</button></footer>
+      </form>
+    </dialog>
+
+    <input type="file" id="dir-input" webkitdirectory multiple hidden />
+    <input type="file" id="file-input" multiple hidden accept="image/*,application/pdf,audio/*,.m4a,.opus" />
+    <div class="drop" id="drop" aria-hidden="true"><div><b>Drop to index privately</b><span>Folders and files stay on this device</span></div></div>
+    <div class="tooltip" id="tooltip" role="tooltip"></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
